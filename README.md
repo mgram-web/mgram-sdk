@@ -1,0 +1,150 @@
+<p align="center">
+  <img src="assets/banner.png" alt="mgram-sdk — монетизация Telegram-ботов: задания спонсоров и показы рекламы" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/mgram-web/mgram-sdk/actions/workflows/ci.yml"><img alt="tests" src="https://github.com/mgram-web/mgram-sdk/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-f2c94c?labelColor=111111">
+  <img alt="aiogram 3" src="https://img.shields.io/badge/aiogram-3.x-f2c94c?labelColor=111111">
+  <img alt="python-telegram-bot" src="https://img.shields.io/badge/python--telegram--bot-20%2B-f2c94c?labelColor=111111">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-f2c94c?labelColor=111111"></a>
+  <a href="https://t.me/mgram"><img alt="@mgram" src="https://img.shields.io/badge/Telegram-@mgram-f2c94c?labelColor=111111&logo=telegram&logoColor=white"></a>
+</p>
+
+# mgram-sdk
+
+**Python-модуль, который превращает Telegram-бота в источник дохода.** Подключает к боту рекламную сеть
+[MGRAM](https://mgram.biz): задания спонсоров перед ответом (обязательная подписка) и показы рекламы после ответа.
+Владелец бота получает **70% от каждого размещения** — с первого пользователя, выплаты в USDT.
+
+```python
+gate = MgramGate(AsyncMgram(MGRAM_API_KEY))
+gate.setup(dp)              # задания спонсоров + кнопка «Проверить» — одна строка
+await gate.show_ad(message) # показ рекламы после полезного ответа
+```
+
+---
+
+## Что умеет
+
+| | |
+|---|---|
+| 🧩 **Задания спонсоров** | Перед ответом бот показывает кнопки «подпишись на канал / запусти бота». Вы получаете деньги за каждое выполнение, которое подтвердил Telegram. |
+| 📣 **Показы** | После полезного ответа MGRAM сам отправляет короткую рекламу от имени вашего бота. Оплата за каждый показ. |
+| 🛡 **Бот не ломается** | Если API недоступен или заданий нет, пользователь проходит дальше. Ошибки не долетают до ваших обработчиков. |
+| ⚡ **Без лишних запросов** | Тех, кто уже прошёл, модуль не проверяет повторно 10 минут (настраивается). |
+| 🔐 **Вебхуки** | `task.completed` и `task.refunded` на ваш сервер, проверка подписи HMAC-SHA256 одной функцией. |
+| 🐍 **Любой стек** | aiogram 3, python-telegram-bot 20+, синхронный клиент для Flask, Django и скриптов. |
+
+## Установка
+
+```bash
+pip install "mgram-sdk[aiogram] @ git+https://github.com/mgram-web/mgram-sdk"
+# python-telegram-bot:  mgram-sdk[ptb]   ·   только клиент:  mgram-sdk
+```
+
+## Ключ API за минуту
+
+1. Откройте [@mgram](https://t.me/mgram?start=add_token-github) и отправьте токен бота из @BotFather — сообщение с токеном сразу удаляется.
+2. В @mgram: **статистика бота → Настройки → API доступ** — скопируйте ключ.
+3. Положите его в переменную окружения `MGRAM_API_KEY`. Ключ храните только на сервере.
+
+## aiogram 3
+
+```python
+import asyncio, os
+from aiogram import Bot, Dispatcher, F
+from aiogram.types import Message
+from mgram_sdk import AsyncMgram
+from mgram_sdk.aiogram import MgramGate
+
+bot, dp = Bot(os.environ["BOT_TOKEN"]), Dispatcher()
+gate = MgramGate(AsyncMgram(os.environ["MGRAM_API_KEY"]))
+gate.setup(dp)  # все сообщения проходят через задания спонсоров
+
+
+@dp.message(F.text)
+async def handle(message: Message):
+    await message.answer("Готово!")   # полезный ответ вашего бота
+    await gate.show_ad(message)       # затем — показ рекламы
+
+
+asyncio.run(dp.start_polling(bot))
+```
+
+Тексты окна, время «прошёл — не спрашивать», команды без проверки:
+
+```python
+MgramGate(mgram, text="Подпишитесь на спонсоров:", check_text="✅ Готово", skip_ttl=900, skip_commands=("/help", "/privacy"))
+```
+
+## python-telegram-bot
+
+```python
+from mgram_sdk.ptb import gate_or_none, keyboard
+
+async def on_text(update, context):
+    tasks = await gate_or_none(mgram, update.effective_user)
+    if tasks:
+        await update.message.reply_text("Подпишитесь, чтобы продолжить:", reply_markup=keyboard(tasks))
+        return
+    await update.message.reply_text("Готово!")
+    await mgram.show_ad(update.effective_user.id, update.message.message_id)
+```
+
+Полный пример с кнопкой «Проверить» — [examples/ptb_bot.py](examples/ptb_bot.py).
+
+## Без фреймворка
+
+```python
+from mgram_sdk import Mgram
+
+with Mgram(os.environ["MGRAM_API_KEY"]) as mgram:
+    tasks = mgram.get_tasks(user_id, language_code="ru")
+    if tasks.skip:
+        ...  # пускаем пользователя дальше
+    for t in tasks.pending:
+        print(t.button_text, t.link)
+```
+
+## Mini App
+
+Ключ нельзя класть в страницу. Страница отправляет `Telegram.WebApp.initData` на ваш сервер, сервер передаёт его в MGRAM:
+
+```python
+tasks = await mgram.get_tasks(user_id, init_data=init_data_from_page)
+```
+
+## Вебхуки вместо опроса
+
+```python
+from mgram_sdk import verify_signature, parse_event
+
+if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM-Signature"]):
+    event = parse_event(body)   # event.completed / event.refunded / event.task
+```
+
+Включить: `Mgram(key).set_webhook("https://example.com/mgram/tasks")` — в ответе придёт `secret`.
+Пример на FastAPI — [examples/webhook_fastapi.py](examples/webhook_fastapi.py).
+
+## Сколько это приносит
+
+Доход зависит от живой аудитории бота и от того, сколько заказов подходит ему сейчас, — месячную сумму мы не обещаем.
+Как платят:
+
+| Формат | С какого размера бота | Владельцу |
+|---|---|---|
+| Задания спонсоров (ОП) | с первого пользователя | за каждую подтверждённую подписку и запуск бота |
+| Показы | с 50 пользователей | за каждые 1000 показов |
+| Рассылки (настраиваются в @mgram) | с 50 пользователей | за каждое доставленное письмо |
+
+Актуальные ставки — на [mgram.biz](https://mgram.biz/monetizaciya-telegram-bota). Платим только за действия, которые
+подтвердил Telegram; фермы и повторы не оплачиваются. Вывод — в CryptoBot или USDT (TON), без документов.
+
+## Ссылки
+
+- 🌐 Сайт: [mgram.biz](https://mgram.biz) · 🤖 Бот: [@mgram](https://t.me/mgram) · 📢 Новости: [@mgram_channel](https://t.me/mgram_channel) · 💬 Чат: [@mgram_chat](https://t.me/mgram_chat)
+- 📚 Документация API: [api.mgram.biz](https://api.mgram.biz) · OpenAPI: [mgram.biz/openapi.json](https://mgram.biz/openapi.json)
+- 🧑‍💻 Примеры на Node.js (grammY, Telegraf) и для Mini App: [mgram.biz/en/developers](https://mgram.biz/en/developers)
+
+<sub>MIT © MGRAM</sub>
