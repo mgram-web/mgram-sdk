@@ -27,12 +27,12 @@ await gate.show_ad(message) # показ рекламы после полезн�
 
 | | |
 |---|---|
-| 🧩 **Задания спонсоров** | Перед ответом бот показывает кнопки «подпишись на канал / запусти бота». Деньги — за каждое выполнение, которое подтвердил Telegram. |
-| 📣 **Показы** | После полезного ответа MGRAM сам отправляет короткую рекламу от имени вашего бота. Оплата за каждый показ. |
-| 🛡 **Бот не ломается** | Если API недоступен или заданий нет, пользователь проходит дальше. |
-| ⚡ **Без лишних запросов** | Тех, кто уже прошёл, модуль не проверяет повторно 10 минут (настраивается). |
-| 🔐 **Вебхуки** | `task.completed` и `task.refunded` на ваш сервер, проверка подписи HMAC-SHA256 одной функцией. |
-| 🐍 **Любой стек** | aiogram 3, python-telegram-bot 20+, синхронный клиент для Flask, Django и скриптов. |
+| **Задания спонсоров** | Перед ответом бот показывает кнопки «подпишись на канал / запусти бота». Деньги — за каждое выполнение, которое подтвердил Telegram. |
+| **Показы** | После полезного ответа MGRAM сам отправляет короткую рекламу от имени вашего бота. Оплата за каждый показ. |
+| **Бот не ломается** | Если API недоступен или заданий нет, пользователь проходит дальше. |
+| **Без лишних запросов** | Тех, кто уже прошёл, модуль не проверяет повторно 10 минут (настраивается). |
+| **Вебхуки** | `task.completed` и `task.refunded` на ваш сервер, проверка подписи HMAC-SHA256 одной функцией. |
+| **Любой стек** | aiogram 3, python-telegram-bot 20+, синхронный клиент для Flask, Django и скриптов. |
 
 ## Установка
 
@@ -151,13 +151,13 @@ if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM
 
 | | |
 |---|---|
-| 🤖 Бот | [@mgram](https://t.me/mgram?start=gh_s_ru_contacts) |
-| ✉️ Поддержка | [support@mgram.biz](mailto:support@mgram.biz) |
+| Бот | [@mgram](https://t.me/mgram?start=gh_s_ru_contacts) |
+| Поддержка | [support@mgram.biz](mailto:support@mgram.biz) |
 
 ## Ссылки
 
-- 🌐 Сайт: [mgram.biz](https://mgram.biz/?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links) · 🤖 Бот: [@mgram](https://t.me/mgram?start=gh_s_ru_links) · 📢 Новости: [@mgram_channel](https://t.me/mgram_channel) · 💬 Чат: [@mgram_chat](https://t.me/mgram_chat)
-- 📚 Документация API: [api.mgram.biz](https://api.mgram.biz/?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links) · OpenAPI: [mgram.biz/openapi.json](https://mgram.biz/openapi.json)
-- 🧑‍💻 Примеры на Node.js (grammY, Telegraf) и для Mini App: [mgram.biz/en/developers](https://mgram.biz/en/developers?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links)
+- Сайт: [mgram.biz](https://mgram.biz/?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links) · Бот: [@mgram](https://t.me/mgram?start=gh_s_ru_links) · Новости: [@mgram_channel](https://t.me/mgram_channel) · Чат: [@mgram_chat](https://t.me/mgram_chat)
+- Документация API: [api.mgram.biz](https://api.mgram.biz/?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links) · OpenAPI: [mgram.biz/openapi.json](https://mgram.biz/openapi.json)
+- Примеры на Node.js (grammY, Telegraf) и для Mini App: [mgram.biz/en/developers](https://mgram.biz/en/developers?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links)
 
 <sub>MIT © MGRAM</sub>
