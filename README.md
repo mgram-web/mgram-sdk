@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="mgram-sdk — монетизация Telegram-ботов: задания спонсоров и показы рекламы" width="100%">
+  <img src="https://raw.githubusercontent.com/mgram-web/mgram-sdk/main/assets/banner.png" alt="mgram-sdk — монетизация Telegram-ботов: задания спонсоров и показы рекламы" width="100%">
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@ await gate.show_ad(message) # показ рекламы после полезн�
 ## Установка
 
 ```bash
-pip install "mgram-sdk[aiogram] @ git+https://github.com/mgram-web/mgram-sdk"
+pip install "mgram-sdk[aiogram]"
 # python-telegram-bot:  mgram-sdk[ptb]
 ```
 
@@ -90,7 +90,7 @@ async def on_text(update, context):
     await mgram.show_ad(update.effective_user.id, update.message.message_id)
 ```
 
-Полный пример с кнопкой «Проверить» — [examples/ptb_bot.py](examples/ptb_bot.py).
+Полный пример с кнопкой «Проверить» — [examples/ptb_bot.py](https://github.com/mgram-web/mgram-sdk/blob/main/examples/ptb_bot.py).
 
 ## Без фреймворка
 
@@ -122,7 +122,7 @@ if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM
     event = parse_event(body)   # event.completed / event.refunded / event.task
 ```
 
-Включить: `Mgram(key).set_webhook("https://example.com/mgram/tasks")` — в ответе придёт `secret`. Пример на FastAPI — [examples/webhook_fastapi.py](examples/webhook_fastapi.py).
+Включить: `Mgram(key).set_webhook("https://example.com/mgram/tasks")` — в ответе придёт `secret`. Пример на FastAPI — [examples/webhook_fastapi.py](https://github.com/mgram-web/mgram-sdk/blob/main/examples/webhook_fastapi.py).
 
 ## Сколько это приносит
 
@@ -138,7 +138,7 @@ if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM
 
 ## MCP-сервер для ИИ-ассистентов
 
-Рекламодателям: MGRAM подключается к Claude, ChatGPT, Cursor и VS Code как MCP-сервер по адресу `https://mcp.mgram.biz/mcp`. Ассистент считает стоимость, запускает рекламу и следит за заказами, а деньги тратятся только после вашего «да». Как подключить и список инструментов — в [mcp/](mcp/README.md).
+Рекламодателям: MGRAM подключается к Claude, ChatGPT, Cursor и VS Code как MCP-сервер по адресу `https://mcp.mgram.biz/mcp`. Ассистент считает стоимость, запускает рекламу и следит за заказами, а деньги тратятся только после вашего «да». Как подключить и список инструментов — в [mcp/](https://github.com/mgram-web/mgram-sdk/tree/main/mcp).
 
 ## Готовые шаблоны на разных языках
 

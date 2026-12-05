@@ -5,8 +5,8 @@ build-backend = "hatchling.build"
 [project]
 name = "mgram-sdk"
 version = "1.0.0"
-description = "Монетизация Telegram-ботов: задания спонсоров (обязательная подписка) и показы рекламы через API MGRAM"
-readme = "README.md"
+description = "Monetize Telegram bots with MGRAM: sponsor force-subscribe tasks and Reply Ads for aiogram 3 and python-telegram-bot"
+readme = "README.pypi.md"
 license = { text = "MIT" }
 authors = [{ name = "MGRAM", email = "support@mgram.biz" }]
 requires-python = ">=3.10"
@@ -32,10 +32,12 @@ ptb = ["python-telegram-bot>=20.0"]
 dev = ["pytest>=7", "anyio>=4", "ruff>=0.4", "aiogram>=3.0", "python-telegram-bot>=20.0"]
 
 [project.urls]
-Homepage = "https://mgram.biz"
+Homepage = "https://mgram.biz/en/developers?utm_source=pypi&utm_medium=mgram-sdk"
 Documentation = "https://api.mgram.biz"
 Source = "https://github.com/mgram-web/mgram-sdk"
 "Telegram bot" = "https://t.me/mgram"
+"MCP server" = "https://github.com/mgram-web/mgram-sdk/tree/main/mcp"
+"Bot templates" = "https://github.com/mgram-web/telegram-bot-monetization"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mgram_sdk"]
