@@ -1,5 +1,3 @@
-<p align="center">**Русский** · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [Bahasa Indonesia](README.id.md) · [Türkçe](README.tr.md)</p>
-
 <p align="center">
   <img src="assets/banner.png" alt="mgram-sdk — монетизация Telegram-ботов: задания спонсоров и показы рекламы" width="100%">
 </p>
@@ -137,6 +135,24 @@ if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM
 | Рассылки (настраиваются в @mgram) | с 50 пользователей | за каждое доставленное письмо |
 
 Актуальные ставки — на [mgram.biz/monetizaciya-telegram-bota](https://mgram.biz/monetizaciya-telegram-bota?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=rates). Платим только за действия, которые подтвердил Telegram; фермы и повторы не оплачиваются. Вывод — в CryptoBot или USDT (TON), без документов.
+
+## Готовые шаблоны на разных языках
+
+| Язык | Репозиторий | Что внутри |
+|---|---|---|
+| 🇷🇺 Русский | [monetizaciya-telegram-bota](https://github.com/mgram-web/monetizaciya-telegram-bota) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| 🇬🇧 English | [telegram-bot-monetization](https://github.com/mgram-web/telegram-bot-monetization) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| 🇪🇸 Español | [monetizar-bot-telegram](https://github.com/mgram-web/monetizar-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| 🇧🇷 Português | [ganhar-dinheiro-bot-telegram](https://github.com/mgram-web/ganhar-dinheiro-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| 🇮🇩 Bahasa Indonesia | [monetisasi-bot-telegram](https://github.com/mgram-web/monetisasi-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| 🇹🇷 Türkçe | [telegram-bot-para-kazanma](https://github.com/mgram-web/telegram-bot-para-kazanma) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+
+## Контакты
+
+| | |
+|---|---|
+| 🤖 Бот | [@mgram](https://t.me/mgram?start=gh_s_ru_contacts) |
+| ✉️ Поддержка | [support@mgram.biz](mailto:support@mgram.biz) |
 
 ## Ссылки
 

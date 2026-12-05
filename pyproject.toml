@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Монетизация Telegram-ботов: задания спонсоров (обязательная подписка) и показы рекламы через API MGRAM"
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "MGRAM" }]
+authors = [{ name = "MGRAM", email = "support@mgram.biz" }]
 requires-python = ">=3.10"
 dependencies = ["httpx>=0.24"]
 keywords = ["telegram", "telegram-bot", "monetization", "ads", "force-subscribe", "aiogram", "python-telegram-bot", "mini-app", "mgram"]
