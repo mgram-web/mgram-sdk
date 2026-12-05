@@ -8,4 +8,4 @@ from .models import AdResult, Task, Tasks
 from .webhook import WebhookEvent, parse_event, verify_signature
 
 __all__ = ["AsyncMgram", "Mgram", "MgramError", "Task", "Tasks", "AdResult", "WebhookEvent", "parse_event", "verify_signature"]
-__version__ = "1.0.0"
+__version__ = "1.0.1"

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mgram-web/mgram-sdk/main/assets/banner.png" alt="mgram-sdk — Telegram bot monetization: sponsor tasks and Reply Ads" width="100%">
+  <img src="https://raw.githubusercontent.com/mgram-web/mgram-sdk/main/assets/banner.en.png" alt="mgram-sdk — Telegram bot monetization: sponsor tasks and Reply Ads" width="100%">
 </p>
 
 <p align="center">

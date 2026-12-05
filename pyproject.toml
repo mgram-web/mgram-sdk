@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mgram-sdk"
-version = "1.0.0"
+version = "1.0.1"
 description = "Monetize Telegram bots with MGRAM: sponsor force-subscribe tasks and Reply Ads for aiogram 3 and python-telegram-bot"
 readme = "README.pypi.md"
 license = { text = "MIT" }

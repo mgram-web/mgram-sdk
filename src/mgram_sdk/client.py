@@ -15,7 +15,7 @@ from .errors import MgramError
 from .models import AdResult, Tasks
 
 BASE_URL = "https://api.mgram.biz"
-USER_AGENT = "mgram-sdk-python/1.0.0"
+USER_AGENT = "mgram-sdk-python/1.0.1"
 
 
 def _user_payload(user_id: int, **fields: Any) -> dict[str, Any]:
