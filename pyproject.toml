@@ -9,7 +9,7 @@ description = "Монетизация Telegram-ботов: задания спо
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "MGRAM" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["httpx>=0.24"]
 keywords = ["telegram", "telegram-bot", "monetization", "ads", "force-subscribe", "aiogram", "python-telegram-bot", "mini-app", "mgram"]
 classifiers = [
@@ -37,7 +37,7 @@ packages = ["src/mgram_sdk"]
 
 [tool.ruff]
 line-length = 140
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
