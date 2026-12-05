@@ -136,6 +136,10 @@ if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM
 
 Актуальные ставки — на [mgram.biz/monetizaciya-telegram-bota](https://mgram.biz/monetizaciya-telegram-bota?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=rates). Платим только за действия, которые подтвердил Telegram; фермы и повторы не оплачиваются. Вывод — в CryptoBot или USDT (TON), без документов.
 
+## MCP-сервер для ИИ-ассистентов
+
+Рекламодателям: MGRAM подключается к Claude, ChatGPT, Cursor и VS Code как MCP-сервер по адресу `https://mcp.mgram.biz/mcp`. Ассистент считает стоимость, запускает рекламу и следит за заказами, а деньги тратятся только после вашего «да». Как подключить и список инструментов — в [mcp/](mcp/README.md).
+
 ## Готовые шаблоны на разных языках
 
 | Язык | Репозиторий | Что внутри |
