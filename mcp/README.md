@@ -2,6 +2,9 @@
 
 Run Telegram ads from an AI assistant. [MGRAM](https://mgram.biz/en?utm_source=github&utm_medium=mgram-sdk&utm_campaign=en&utm_content=top) is an ad network inside Telegram: it delivers your post to the people who use Telegram bots, groups and channels. The hosted MCP server lets Claude, ChatGPT, Cursor, VS Code, Gemini CLI and other MCP clients quote, launch and track these campaigns for you.
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-mgram-web-mgram-sdk-tree-main-mcp)
+[![MGRAM MCP connector](https://glama.ai/mcp/connectors/io.github.mgram-web/mgram/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.mgram-web/mgram)
+
 <a href="https://cursor.com/en/install-mcp?name=mgram&config=eyJ1cmwiOiAiaHR0cHM6Ly9tY3AubWdyYW0uYml6L21jcCJ9">Add to Cursor</a> &nbsp;·&nbsp; <a href="https://vscode.dev/redirect/mcp/install?name=mgram&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.mgram.biz/mcp%22%7D">Install in VS Code</a>
 
 | | |
