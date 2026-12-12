@@ -13,7 +13,9 @@
 
 # mgram-sdk
 
-**Python-модуль, который превращает Telegram-бота в источник дохода.** Подключает к боту рекламную сеть [MGRAM](https://mgram.biz/?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=lead): задания спонсоров перед ответом (обязательная подписка) и показы рекламы после ответа. Владелец бота получает **70% от каждого размещения** — с первого пользователя, выплаты в USDT.
+**Python-модуль, который превращает Telegram-бота в источник дохода.** Подключает к боту рекламную сеть [MGRAM](https://mgram.biz/?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=lead): задания спонсоров перед ответом (обязательная подписка) и показы рекламы после ответа. Владелец бота получает **70% от каждого размещения**, выплаты в USDT; задания спонсоров работают сразу после проверки бота (принимаем от 10 живых пользователей).
+
+**Не программируете?** Подключите бота по токену в @mgram, остальное MGRAM сделает сам: найдёт рекламодателей, проверит рекламу и покажет её пользователям бота. Код писать и что-то менять в боте не нужно — [как это работает](https://mgram.biz/blog/monetizaciya-telegram-bota-bez-koda?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=nocode).
 
 ```python
 gate = MgramGate(AsyncMgram(MGRAM_API_KEY))
@@ -44,7 +46,7 @@ pip install "mgram-sdk[aiogram]"
 ## Ключ API за минуту
 
 1. Откройте [@mgram](https://t.me/mgram?start=add_token-gh_s_ru) и отправьте токен бота из @BotFather — сообщение с токеном сразу удаляется.
-2. В @mgram: **статистика бота → Настройки → API доступ** — скопируйте ключ.
+2. В @mgram: **Мои ресурсы** → бот → **Задания API пользователям бота ›** → **Ключ API заданий и документация ›** — скопируйте ключ.
 3. Положите его в переменную окружения `MGRAM_API_KEY`. Ключ храните только на сервере.
 
 ## aiogram 3
@@ -130,8 +132,8 @@ if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM
 
 | Формат | С какого размера бота | Владельцу |
 |---|---|---|
-| Задания спонсоров (ОП) | с первого пользователя | за каждую подтверждённую подписку и запуск |
-| Показы | с 50 пользователей | за каждые 1000 показов |
+| Задания спонсоров (ОП) | от 10 живых пользователей, сразу после проверки | за каждую подтверждённую подписку и запуск |
+| Показы (включаются в @mgram) | с 50 пользователей | за каждые 1000 показов |
 | Рассылки (настраиваются в @mgram) | с 50 пользователей | за каждое доставленное письмо |
 
 Актуальные ставки — на [mgram.biz/monetizaciya-telegram-bota](https://mgram.biz/monetizaciya-telegram-bota?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=rates). Платим только за действия, которые подтвердил Telegram; фермы и повторы не оплачиваются. Вывод — в CryptoBot или USDT (TON), без документов.
@@ -144,12 +146,12 @@ if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM
 
 | Язык | Репозиторий | Что внутри |
 |---|---|---|
-| 🇷🇺 Русский | [monetizaciya-telegram-bota](https://github.com/mgram-web/monetizaciya-telegram-bota) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
-| 🇬🇧 English | [telegram-bot-monetization](https://github.com/mgram-web/telegram-bot-monetization) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
-| 🇪🇸 Español | [monetizar-bot-telegram](https://github.com/mgram-web/monetizar-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
-| 🇧🇷 Português | [ganhar-dinheiro-bot-telegram](https://github.com/mgram-web/ganhar-dinheiro-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
-| 🇮🇩 Bahasa Indonesia | [monetisasi-bot-telegram](https://github.com/mgram-web/monetisasi-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
-| 🇹🇷 Türkçe | [telegram-bot-para-kazanma](https://github.com/mgram-web/telegram-bot-para-kazanma) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| Русский | [monetizaciya-telegram-bota](https://github.com/mgram-web/monetizaciya-telegram-bota) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| English | [telegram-bot-monetization](https://github.com/mgram-web/telegram-bot-monetization) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| Español | [monetizar-bot-telegram](https://github.com/mgram-web/monetizar-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| Português | [ganhar-dinheiro-bot-telegram](https://github.com/mgram-web/ganhar-dinheiro-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| Bahasa Indonesia | [monetisasi-bot-telegram](https://github.com/mgram-web/monetisasi-bot-telegram) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
+| Türkçe | [telegram-bot-para-kazanma](https://github.com/mgram-web/telegram-bot-para-kazanma) | шаблон бота aiogram 3, обязательная подписка, показы, тесты |
 
 ## Контакты
 
@@ -163,5 +165,6 @@ if verify_signature(SECRET, headers["X-MGRAM-Timestamp"], body, headers["X-MGRAM
 - Сайт: [mgram.biz](https://mgram.biz/?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links) · Бот: [@mgram](https://t.me/mgram?start=gh_s_ru_links) · Новости: [@mgram_channel](https://t.me/mgram_channel) · Чат: [@mgram_chat](https://t.me/mgram_chat)
 - Документация API: [api.mgram.biz](https://api.mgram.biz/?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links) · OpenAPI: [mgram.biz/openapi.json](https://mgram.biz/openapi.json)
 - Примеры на Node.js (grammY, Telegraf) и для Mini App: [mgram.biz/en/developers](https://mgram.biz/en/developers?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=links)
+- Как устроен API, по шагам: [API монетизации Telegram-бота](https://mgram.biz/blog/api-monetizacii-telegram-bota?utm_source=github&utm_medium=mgram-sdk&utm_campaign=ru&utm_content=apiguide)
 
 <sub>MIT © MGRAM</sub>

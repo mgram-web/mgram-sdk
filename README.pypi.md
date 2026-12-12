@@ -13,7 +13,9 @@
 
 # mgram-sdk
 
-**A Python module that turns a Telegram bot into a source of income.** It plugs your bot into the [MGRAM](https://mgram.biz/en?utm_source=pypi&utm_medium=mgram-sdk&utm_campaign=en&utm_content=lead) ad network: sponsor tasks before your answer (a force-subscribe gate) and an ad after it. The bot owner gets **70% of every placement** — from the first user, paid out in USDT.
+**A Python module that turns a Telegram bot into a source of income.** It plugs your bot into the [MGRAM](https://mgram.biz/en?utm_source=pypi&utm_medium=mgram-sdk&utm_campaign=en&utm_content=lead) ad network: sponsor tasks before your answer (a force-subscribe gate) and an ad after it. The bot owner gets **70% of every placement**, paid out in USDT; sponsor tasks work right after the bot is approved (from 10 live users).
+
+**Don't code?** Connect your bot by its token in @mgram and MGRAM does the rest: it finds advertisers, reviews the ads and shows them to your bot's users. You write no code and change nothing in the bot — [how it works](https://mgram.biz/en/blog/monetize-telegram-bot-without-code?utm_source=pypi&utm_medium=mgram-sdk&utm_campaign=en&utm_content=nocode).
 
 ```python
 gate = MgramGate(AsyncMgram(MGRAM_API_KEY))
@@ -44,7 +46,7 @@ pip install "mgram-sdk[aiogram]"
 ## API key in a minute
 
 1. Open [@mgram](https://t.me/mgram?start=add_token-gh_s_en) and send your bot's token from @BotFather — the message is deleted at once.
-2. In @mgram: **bot stats → Settings → API access** — copy the key.
+2. In @mgram: **My resources** → your bot → **Tasks API for your bot users ›** → **API key and docs ›** — copy the key.
 3. Put it into the `MGRAM_API_KEY` environment variable. Keep the key on your server only.
 
 ## aiogram 3
@@ -130,8 +132,8 @@ Income depends on your bot's live audience and on how many campaigns fit it righ
 
 | Format | From bot size | To the owner |
 |---|---|---|
-| Sponsor tasks (force subscribe) | the first user | per confirmed subscription and bot start |
-| Reply Ads | 50 users | per 1,000 impressions |
+| Sponsor tasks (force subscribe) | 10 live users, right after approval | per confirmed subscription and bot start |
+| Reply Ads (switched on in @mgram) | 50 users | per 1,000 impressions |
 | Broadcasts (set up in @mgram) | 50 users | per delivered message |
 
 Current rates — [mgram.biz/en/monetize-telegram-bot](https://mgram.biz/en/monetize-telegram-bot?utm_source=pypi&utm_medium=mgram-sdk&utm_campaign=en&utm_content=rates). Only actions Telegram confirms are paid; farms and repeats are not. Payouts to CryptoBot or USDT (TON), no documents. Most campaigns today come from Russian-speaking advertisers.
@@ -144,12 +146,12 @@ For advertisers: MGRAM connects to Claude, ChatGPT, Cursor and VS Code as an MCP
 
 | Language | Repository | Inside |
 |---|---|---|
-| 🇷🇺 Русский | [monetizaciya-telegram-bota](https://github.com/mgram-web/monetizaciya-telegram-bota) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
-| 🇬🇧 English | [telegram-bot-monetization](https://github.com/mgram-web/telegram-bot-monetization) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
-| 🇪🇸 Español | [monetizar-bot-telegram](https://github.com/mgram-web/monetizar-bot-telegram) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
-| 🇧🇷 Português | [ganhar-dinheiro-bot-telegram](https://github.com/mgram-web/ganhar-dinheiro-bot-telegram) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
-| 🇮🇩 Bahasa Indonesia | [monetisasi-bot-telegram](https://github.com/mgram-web/monetisasi-bot-telegram) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
-| 🇹🇷 Türkçe | [telegram-bot-para-kazanma](https://github.com/mgram-web/telegram-bot-para-kazanma) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
+| Русский | [monetizaciya-telegram-bota](https://github.com/mgram-web/monetizaciya-telegram-bota) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
+| English | [telegram-bot-monetization](https://github.com/mgram-web/telegram-bot-monetization) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
+| Español | [monetizar-bot-telegram](https://github.com/mgram-web/monetizar-bot-telegram) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
+| Português | [ganhar-dinheiro-bot-telegram](https://github.com/mgram-web/ganhar-dinheiro-bot-telegram) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
+| Bahasa Indonesia | [monetisasi-bot-telegram](https://github.com/mgram-web/monetisasi-bot-telegram) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
+| Türkçe | [telegram-bot-para-kazanma](https://github.com/mgram-web/telegram-bot-para-kazanma) | aiogram 3 bot template, force subscribe, Reply Ads, tests |
 
 ## Contacts
 
@@ -163,5 +165,6 @@ For advertisers: MGRAM connects to Claude, ChatGPT, Cursor and VS Code as an MCP
 - Website: [mgram.biz](https://mgram.biz/en?utm_source=pypi&utm_medium=mgram-sdk&utm_campaign=en&utm_content=links) · Bot: [@mgram](https://t.me/mgram?start=gh_s_en_links) · News: [@mgram_channel](https://t.me/mgram_channel) · Chat: [@mgram_chat](https://t.me/mgram_chat)
 - API reference: [api.mgram.biz](https://api.mgram.biz/?utm_source=pypi&utm_medium=mgram-sdk&utm_campaign=en&utm_content=links) · OpenAPI: [mgram.biz/openapi.json](https://mgram.biz/openapi.json)
 - Node.js (grammY, Telegraf) and Mini App examples: [mgram.biz/en/developers](https://mgram.biz/en/developers?utm_source=pypi&utm_medium=mgram-sdk&utm_campaign=en&utm_content=links)
+- How the API works, step by step: [Telegram bot monetization API](https://mgram.biz/en/blog/telegram-bot-monetization-api?utm_source=pypi&utm_medium=mgram-sdk&utm_campaign=en&utm_content=apiguide)
 
 <sub>MIT © MGRAM</sub>

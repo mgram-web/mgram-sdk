@@ -15,7 +15,8 @@ from mgram_sdk.aiogram import MgramGate
 
 bot = Bot(os.environ["BOT_TOKEN"])
 dp = Dispatcher()
-mgram = AsyncMgram(os.environ["MGRAM_API_KEY"])  # ключ: @mgram → статистика бота → Настройки → API доступ
+# ключ: @mgram → Мои ресурсы → бот → Задания API пользователям бота → Ключ API заданий и документация
+mgram = AsyncMgram(os.environ["MGRAM_API_KEY"])
 gate = MgramGate(mgram)
 gate.setup(dp)  # 1 строка: задания спонсоров до ответа + кнопка «Проверить»
 
